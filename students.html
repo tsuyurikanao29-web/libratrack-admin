@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibraTrack Admin - Students</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header id="site-header">
+    <h1>LibraTrack Admin</h1>
+    <nav id="main-nav">
+      <a href="dashboard.html">Dashboard</a> |
+      <a href="books.html">Books</a> |
+      <a href="borrow.html">Borrow &amp; Return</a> |
+      <a href="students.html">Students</a> |
+      <a href="reports.html">Reports</a> |
+      <a href="changepassword.html">Change Password</a> |
+      <a href="/logout">Log Out</a>
+    </nav>
+  </header>
+  <hr>
+
+  <main>
+
+    <p id="students-message" class="status-message">{{MESSAGE}}</p>
+
+    <section id="register-section">
+      <h2>Register a Walk-in Student</h2>
+
+      <!--
+        BACKEND: POST /students/add
+        Sends: studentId, name
+        A student must be registered before they can borrow.
+      -->
+      <form id="register-form" action="/students/add" method="post">
+        <p>
+          <label for="register-student-id">Student ID</label><br>
+          <input type="text" id="register-student-id" name="studentId" required>
+        </p>
+        <p>
+          <label for="register-name">Full Name</label><br>
+          <input type="text" id="register-name" name="name" required>
+        </p>
+        <button type="submit" id="register-button">Register</button>
+        <button type="reset">Clear</button>
+      </form>
+    </section>
+    <hr>
+
+    <section id="waitlist-section">
+      <h2>Waitlist by Book</h2>
+      <table id="waitlist-table" border="1" cellpadding="6">
+        <thead>
+          <tr>
+            <th>ISBN</th>
+            <th>Title</th>
+            <th>Position</th>
+            <th>Student ID</th>
+            <th>Student Name</th>
+          </tr>
+        </thead>
+        <tbody id="waitlist-body">
+          {{WAITLIST_ROWS}}
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <hr>
+  <footer id="site-footer">
+    <p>&copy; 2026 LibraTrack Admin</p>
+  </footer>
+
+</body>
+</html>

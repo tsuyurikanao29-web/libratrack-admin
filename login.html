@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibraTrackAdmin - Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+
+  <header id="site-header">
+    <h1>LibraryTrack</h1>
+  </header>
+  <hr>
+
+  <main>
+    <section id="login-section">
+      <svg class="books-art" viewBox="0 0 240 110" aria-hidden="true" focusable="false">
+        <rect x="10" y="22" width="22" height="82" rx="2" fill="#2a6fa8"/>
+        <rect x="16" y="34" width="10" height="3" fill="#fff" opacity="0.7"/>
+        <rect x="16" y="90" width="10" height="3" fill="#fff" opacity="0.7"/>
+        <rect x="34" y="30" width="18" height="74" rx="2" fill="#8fc3ec"/>
+        <rect x="39" y="42" width="8" height="3" fill="#fff" opacity="0.7"/>
+        <rect x="54" y="16" width="26" height="88" rx="2" fill="#173a5e"/>
+        <rect x="60" y="28" width="14" height="3" fill="#fff" opacity="0.7"/>
+        <rect x="60" y="92" width="14" height="3" fill="#fff" opacity="0.7"/>
+        <rect x="82" y="36" width="20" height="68" rx="2" fill="#bcdcf5"/>
+        <rect x="86" y="48" width="12" height="3" fill="#2a6fa8" opacity="0.6"/>
+        <rect x="104" y="24" width="24" height="80" rx="2" fill="#3f8bcc"/>
+        <rect x="109" y="36" width="14" height="3" fill="#fff" opacity="0.7"/>
+        <rect x="109" y="94" width="14" height="3" fill="#fff" opacity="0.7"/>
+        <rect x="130" y="42" width="18" height="62" rx="2" fill="#5ea3d9"/>
+        <rect x="150" y="18" width="28" height="86" rx="2" fill="#244f7a"/>
+        <rect x="156" y="30" width="16" height="3" fill="#fff" opacity="0.7"/>
+        <rect x="156" y="94" width="16" height="3" fill="#fff" opacity="0.7"/>
+        <rect x="180" y="32" width="22" height="72" rx="2" fill="#8fc3ec"/>
+        <rect x="204" y="26" width="24" height="78" rx="2" fill="#2a6fa8"/>
+        <rect x="209" y="38" width="14" height="3" fill="#fff" opacity="0.7"/>
+        <rect x="8" y="104" width="224" height="5" rx="2" fill="#173a5e"/>
+      </svg>
+      <h2>Admin Login</h2>
+
+      <!-- The Java server fills in {{MESSAGE}} with an error, or leaves it empty. -->
+      <p id="login-error" class="error-message">{{MESSAGE}}</p>
+
+      <!--
+        BACKEND: POST /login
+        Sends: username, password
+        On success: the server sets a session cookie and redirects to dashboard.html
+        On failure: the server redirects back here with an error message
+      -->
+      <form id="login-form" action="/login" method="post">
+        <p>
+          <label for="username">Username</label><br>
+          <input type="text" id="username" name="username" required autocomplete="username">
+        </p>
+        <p>
+          <label for="password">Password</label><br>
+          <span class="password-field"><input type="password" id="password" name="password" required autocomplete="current-password"><button type="button" class="toggle-password" aria-label="Show password" aria-pressed="false" data-target="password"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></span>
+        </p>
+        <button type="submit" id="login-button">Log In</button>
+      </form>
+    </section>
+  </main>
+
+  <hr>
+  <footer id="site-footer">
+    <p>&copy; 2026 JEZRAEL POGI</p>
+  </footer>
+
+  <script src="password-toggle.js" defer></script>
+</body>
+</html>

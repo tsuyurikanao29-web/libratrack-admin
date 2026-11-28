@@ -1,0 +1,419 @@
+/* LibraTrack Admin: sky-blue theme with soft clouds and a library feel. */
+
+* { box-sizing: border-box; }
+
+:root {
+  --sky-deep: #2a6fa8;
+  --sky-mid: #3f8bcc;
+  --sky-soft: #d9ecfb;
+  --sky-pale: #f1f8fd;
+  --navy: #173a5e;
+  --text: #1d3248;
+  --muted: #5a7289;
+  --line: #bcd6ec;
+  --panel: #ffffff;
+  --head: #e4f0fa;
+  --alert: #a33a2c;
+  --alert-bg: #fbe9e6;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  background: linear-gradient(180deg, var(--sky-soft) 0%, var(--sky-pale) 100%) fixed;
+}
+
+/* ---------- Header and navigation ---------- */
+
+#site-header {
+  background: linear-gradient(90deg, var(--sky-deep), var(--sky-mid));
+  color: #fff;
+  padding: 14px 24px 10px;
+  box-shadow: 0 2px 6px rgba(23, 58, 94, 0.2);
+}
+
+#site-header h1 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+#main-nav {
+  font-size: 14px;
+}
+
+#main-nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 4px 9px;
+  border-radius: 14px;
+}
+
+#main-nav a:hover,
+#main-nav a:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Layout ---------- */
+
+main {
+  max-width: 1100px;
+  margin: 22px auto;
+  padding: 22px 26px 30px;
+  background: var(--panel);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(42, 111, 168, 0.12);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+
+section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 12px;
+  padding-left: 10px;
+  border-left: 4px solid var(--sky-mid);
+}
+
+/* ---------- Messages ---------- */
+
+.status-message,
+.error-message {
+  margin: 0 0 16px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--sky-soft);
+  border: 1px solid var(--line);
+  color: var(--navy);
+}
+
+.error-message {
+  background: var(--alert-bg);
+  border-color: #e3b3ab;
+  color: var(--alert);
+}
+
+.status-message:empty,
+.error-message:empty {
+  display: none;
+}
+
+/* ---------- Dashboard counters ---------- */
+
+#counter-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#counter-list li {
+  flex: 1 1 170px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffff, var(--sky-pale));
+  border: 1px solid var(--line);
+  color: var(--muted);
+  box-shadow: 0 2px 6px rgba(42, 111, 168, 0.08);
+}
+
+#counter-list strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 26px;
+  color: var(--sky-deep);
+}
+
+/* ---------- Tables ---------- */
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  background: var(--head);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) td {
+  background: #f8fbfe;
+}
+
+tbody tr:hover td {
+  background: #eaf4fc;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td:empty::before {
+  content: "-";
+  color: var(--muted);
+}
+
+/* ---------- Forms ---------- */
+
+form p {
+  margin: 0 0 12px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="date"],
+select {
+  font: inherit;
+  width: 100%;
+  max-width: 380px;
+  padding: 7px 9px;
+  border: 1px solid #9fc4e4;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+}
+
+input[readonly] {
+  background: var(--sky-pale);
+  color: var(--muted);
+}
+
+input:focus,
+select:focus {
+  outline: 3px solid rgba(63, 139, 204, 0.3);
+  border-color: var(--sky-mid);
+}
+
+#search-form,
+#sort-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+#search-form label,
+#sort-form label {
+  margin: 0;
+}
+
+#search-form input[type="search"] {
+  width: 250px;
+  max-width: 100%;
+}
+
+#search-form select,
+#sort-form select {
+  width: auto;
+  max-width: none;
+}
+
+/* ---------- Buttons ---------- */
+
+button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--sky-deep);
+  background: var(--sky-deep);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+button[type="reset"] {
+  background: #fff;
+  color: var(--sky-deep);
+}
+
+button[type="reset"]:hover {
+  background: var(--sky-soft);
+}
+
+/* Delete and Return buttons inside tables */
+table form button {
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #fff;
+  color: var(--alert);
+  border-color: var(--alert);
+  border-radius: 14px;
+}
+
+table form button:hover {
+  background: var(--alert-bg);
+  color: var(--alert);
+}
+
+a {
+  color: var(--sky-deep);
+}
+
+a:hover {
+  color: var(--navy);
+}
+
+/* ---------- Login page: clouds and books ---------- */
+
+body.login-page {
+  background:
+    radial-gradient(ellipse 150px 55px at 14% 22%, rgba(255, 255, 255, 0.95) 62%, transparent 64%),
+    radial-gradient(ellipse 190px 65px at 84% 18%, rgba(255, 255, 255, 0.92) 62%, transparent 64%),
+    radial-gradient(ellipse 170px 60px at 70% 78%, rgba(255, 255, 255, 0.9) 62%, transparent 64%),
+    radial-gradient(ellipse 130px 48px at 22% 84%, rgba(255, 255, 255, 0.9) 62%, transparent 64%),
+    linear-gradient(180deg, #7fbcec 0%, #bfe0fb 55%, #eef7ff 100%);
+  background-attachment: fixed;
+}
+
+body.login-page main {
+  background: transparent;
+  box-shadow: none;
+  max-width: 420px;
+  padding: 0;
+  margin-top: 40px;
+}
+
+body.login-page #site-header {
+  background: rgba(42, 111, 168, 0.92);
+}
+
+#login-section {
+  padding: 22px 24px 24px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(23, 58, 94, 0.18);
+  text-align: left;
+}
+
+.books-art {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin: 0 auto 14px;
+}
+
+#login-section h2 {
+  text-align: center;
+  border-left: none;
+  padding-left: 0;
+  margin-bottom: 14px;
+}
+
+#login-section input[type="text"],
+#login-section input[type="password"] {
+  max-width: none;
+}
+
+#login-button {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+}
+
+/* ---------- Footer ---------- */
+
+#site-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 12px;
+}
+
+#site-footer p {
+  margin: 0;
+}
+
+/* ---------- Show / hide password ---------- */
+
+.password-field {
+  position: relative;
+  display: block;
+  max-width: 380px;
+}
+
+.password-field input {
+  padding-right: 34px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 24px;
+  min-width: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 6px;
+}
+
+.toggle-password:hover,
+.toggle-password:focus-visible {
+  background: var(--sky-soft);
+  color: var(--navy);
+  border: none;
+}
+
+#login-section .password-field {
+  max-width: none;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 700px) {
+  body { font-size: 14px; }
+  main { margin: 12px; padding: 16px; }
+  th, td { padding: 5px; font-size: 13px; }
+  #search-form input[type="search"] { width: 100%; }
+}

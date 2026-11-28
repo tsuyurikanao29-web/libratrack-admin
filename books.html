@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibraTrack Admin - Books</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header id="site-header">
+    <h1>LibraTrack Admin</h1>
+    <nav id="main-nav">
+      <a href="dashboard.html">Dashboard</a> |
+      <a href="books.html">Books</a> |
+      <a href="borrow.html">Borrow &amp; Return</a> |
+      <a href="students.html">Students</a> |
+      <a href="reports.html">Reports</a> |
+      <a href="changepassword.html">Change Password</a> |
+      <a href="/logout">Log Out</a>
+    </nav>
+  </header>
+  <hr>
+
+  <main>
+
+    <!-- The Java server replaces each {{PLACEHOLDER}} before sending this page. -->
+    <section id="search-section">
+      <h2>Search Books</h2>
+
+      <p id="books-message" class="status-message">{{MESSAGE}}</p>
+
+      <!--
+        BACKEND: GET /books.html?q=...&field=...&sort=...
+        q     = the text to search for
+        field = all, isbn, title, author, or year (which column to search)
+        sort  = title, author, or year (kept when searching)
+      -->
+      <form id="search-form" action="/books.html" method="get">
+        <label for="search-query">Search for:</label>
+        <input type="search" id="search-query" name="q" value="{{QUERY}}" placeholder="Type here...">
+
+        <label for="search-field">Search in:</label>
+        <select id="search-field" name="field">
+          <option value="all">All (ISBN, title, author, year)</option>
+          <option value="isbn">ISBN</option>
+          <option value="title">Title</option>
+          <option value="author">Author</option>
+          <option value="year">Year</option>
+        </select>
+
+        <input type="hidden" name="sort" value="{{SORT}}">
+        <button type="submit" id="search-button">Search</button>
+      </form>
+    </section>
+    <hr>
+
+    <section id="book-list-section">
+      <h2>Book List</h2>
+
+      <!--
+        Sort only reorders the results shown below. It keeps the current search.
+        The hidden fields carry the current search over to the sorted list.
+      -->
+      <form id="sort-form" action="/books.html" method="get">
+        <input type="hidden" name="q" value="{{QUERY}}">
+        <input type="hidden" name="field" value="{{FIELD}}">
+        <label for="sort-by">Sort by:</label>
+        <select id="sort-by" name="sort">
+          <option value="title">Title</option>
+          <option value="author">Author</option>
+          <option value="year">Year</option>
+        </select>
+        <button type="submit" id="sort-button">Sort</button>
+      </form>
+
+      <table id="books-table" border="1" cellpadding="6">
+        <thead>
+          <tr>
+            <th>ISBN</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Year</th>
+            <th>Total Copies</th>
+            <th>Available</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="books-body">
+          {{BOOK_ROWS}}
+        </tbody>
+      </table>
+    </section>
+    <hr>
+
+    <!--
+      BACKEND: POST /books/add
+      Sends: isbn, title, author, year, copies
+      The ISBN is checked in the set so that no duplicate is added.
+    -->
+    <section id="add-book-section">
+      <h2>Add a New Book</h2>
+      <form id="add-book-form" action="/books/add" method="post">
+        <p>
+          <label for="add-isbn">ISBN</label><br>
+          <input type="text" id="add-isbn" name="isbn" required>
+        </p>
+        <p>
+          <label for="add-title">Title</label><br>
+          <input type="text" id="add-title" name="title" required>
+        </p>
+        <p>
+          <label for="add-author">Author</label><br>
+          <input type="text" id="add-author" name="author" required>
+        </p>
+        <p>
+          <label for="add-year">Year</label><br>
+          <input type="number" id="add-year" name="year" min="1000" max="2100">
+        </p>
+        <p>
+          <label for="add-copies">Number of Copies</label><br>
+          <input type="number" id="add-copies" name="copies" min="1" value="1" required>
+        </p>
+        <button type="submit" id="add-book-button">Add Book</button>
+        <button type="reset">Clear</button>
+      </form>
+    </section>
+
+  </main>
+
+  <hr>
+  <footer id="site-footer">
+    <p>&copy; 2026 LibraTrack Admin</p>
+  </footer>
+
+</body>
+</html>

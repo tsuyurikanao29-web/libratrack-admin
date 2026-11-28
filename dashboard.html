@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibraTrack Admin - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header id="site-header">
+    <h1>LibraTrack Admin</h1>
+    <nav id="main-nav">
+      <a href="dashboard.html">Dashboard</a> |
+      <a href="books.html">Books</a> |
+      <a href="borrow.html">Borrow &amp; Return</a> |
+      <a href="students.html">Students</a> |
+      <a href="reports.html">Reports</a> |
+      <a href="changepassword.html">Change Password</a> |
+      <a href="/logout">Log Out</a>
+    </nav>
+  </header>
+  <hr>
+
+  <main>
+
+    <!--
+      The Java server replaces each {{PLACEHOLDER}} with real data before sending this page.
+      Do not edit the placeholders by hand. Change the values in LibraTrackServer.java instead.
+    -->
+    <section id="counters">
+      <h2>Summary</h2>
+      <ul id="counter-list">
+        <li>Total books: <strong id="total-books">{{TOTAL_BOOKS}}</strong></li>
+        <li>Available: <strong id="available-books">{{AVAILABLE_BOOKS}}</strong></li>
+        <li>Borrowed: <strong id="borrowed-books">{{BORROWED_BOOKS}}</strong></li>
+        <li>Overdue: <strong id="overdue-books">{{OVERDUE_BOOKS}}</strong></li>
+      </ul>
+    </section>
+    <hr>
+
+    <section id="overdue-section">
+      <h2>Overdue Books (most overdue first)</h2>
+      <table id="overdue-table" border="1" cellpadding="6">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>ISBN</th>
+            <th>Title</th>
+            <th>Student ID</th>
+            <th>Days Overdue</th>
+          </tr>
+        </thead>
+        <tbody id="overdue-body">
+          {{OVERDUE_ROWS}}
+        </tbody>
+      </table>
+    </section>
+    <hr>
+
+    <section id="waitlist-section">
+      <h2>Waitlist</h2>
+      <table id="waitlist-table" border="1" cellpadding="6">
+        <thead>
+          <tr>
+            <th>ISBN</th>
+            <th>Title</th>
+            <th>Waiting (in order)</th>
+          </tr>
+        </thead>
+        <tbody id="waitlist-body">
+          {{WAITLIST_ROWS}}
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <hr>
+  <footer id="site-footer">
+    <p>&copy; 2026 LibraTrack Admin</p>
+  </footer>
+
+</body>
+</html>

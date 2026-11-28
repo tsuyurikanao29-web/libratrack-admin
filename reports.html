@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibraTrack Admin - Reports</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header id="site-header">
+    <h1>LibraTrack Admin</h1>
+    <nav id="main-nav">
+      <a href="dashboard.html">Dashboard</a> |
+      <a href="books.html">Books</a> |
+      <a href="borrow.html">Borrow &amp; Return</a> |
+      <a href="students.html">Students</a> |
+      <a href="reports.html">Reports</a> |
+      <a href="changepassword.html">Change Password</a> |
+      <a href="/logout">Log Out</a>
+    </nav>
+  </header>
+  <hr>
+
+  <main>
+
+    <!-- The Java server replaces each {{PLACEHOLDER}} before sending this page. -->
+
+    <section id="overdue-report-section">
+      <h2>Overdue Report</h2>
+      <p>Books ranked from most overdue to least overdue (max heap).</p>
+      <table id="overdue-report-table" border="1" cellpadding="6">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>ISBN</th>
+            <th>Title</th>
+            <th>Student ID</th>
+            <th>Due Date</th>
+            <th>Days Overdue</th>
+          </tr>
+        </thead>
+        <tbody id="overdue-report-body">
+          {{OVERDUE_REPORT_ROWS}}
+        </tbody>
+      </table>
+    </section>
+    <hr>
+
+    <!--
+      BACKEND: GET /reports.html?find=ISBN
+      Sorts the catalog by ISBN and runs a binary search for the ISBN typed here.
+    -->
+    <section id="find-isbn-section">
+      <h2>Find a Book by ISBN (Binary Search)</h2>
+      <form id="find-isbn-form" action="/reports.html" method="get">
+        <label for="find-isbn">ISBN:</label>
+        <input type="text" id="find-isbn" name="find">
+        <button type="submit" id="find-isbn-button">Find</button>
+      </form>
+      <p id="find-result">{{FIND_RESULT}}</p>
+    </section>
+    <hr>
+
+    <!--
+      BACKEND: GET /reports.html?sort=title|author|year
+      The catalog is sorted with merge sort on the server.
+    -->
+    <section id="catalog-report-section">
+      <h2>Catalog Report</h2>
+      <form id="catalog-sort-form" action="/reports.html" method="get">
+        <label for="catalog-sort">Sort by:</label>
+        <select id="catalog-sort" name="sort">
+          <option value="title">Title</option>
+          <option value="author">Author</option>
+          <option value="year">Year</option>
+        </select>
+        <button type="submit" id="catalog-sort-button">Sort</button>
+      </form>
+
+      <table id="catalog-report-table" border="1" cellpadding="6">
+        <thead>
+          <tr>
+            <th>ISBN</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Year</th>
+            <th>Available / Total</th>
+          </tr>
+        </thead>
+        <tbody id="catalog-report-body">
+          {{CATALOG_ROWS}}
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <hr>
+  <footer id="site-footer">
+    <p>&copy; 2026 LibraTrack Admin</p>
+  </footer>
+
+</body>
+</html>

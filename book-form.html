@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibraTrack Admin - Edit Book</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header id="site-header">
+    <h1>LibraTrack Admin</h1>
+    <nav id="main-nav">
+      <a href="dashboard.html">Dashboard</a> |
+      <a href="books.html">Books</a> |
+      <a href="borrow.html">Borrow &amp; Return</a> |
+      <a href="students.html">Students</a> |
+      <a href="reports.html">Reports</a> |
+      <a href="changepassword.html">Change Password</a> |
+      <a href="/logout">Log Out</a>
+    </nav>
+  </header>
+  <hr>
+
+  <main>
+    <section id="edit-book-section">
+      <h2>Edit Book</h2>
+
+      <p id="edit-message" class="status-message">{{MESSAGE}}</p>
+
+      <!--
+        The Java server fills in the {{PLACEHOLDER}} values for the book chosen on books.html.
+        BACKEND: POST /books/update
+        Sends: isbn, title, author, year, copies
+        The ISBN cannot be changed because it is the key in the hash map.
+        Copies cannot be lower than the number currently on loan.
+      -->
+      <form id="edit-book-form" action="/books/update" method="post">
+        <p>
+          <label for="edit-isbn">ISBN (cannot be changed)</label><br>
+          <input type="text" id="edit-isbn" name="isbn" value="{{ISBN}}" readonly>
+        </p>
+        <p>
+          <label for="edit-title">Title</label><br>
+          <input type="text" id="edit-title" name="title" value="{{TITLE}}" required>
+        </p>
+        <p>
+          <label for="edit-author">Author</label><br>
+          <input type="text" id="edit-author" name="author" value="{{AUTHOR}}" required>
+        </p>
+        <p>
+          <label for="edit-year">Year</label><br>
+          <input type="number" id="edit-year" name="year" value="{{YEAR}}" min="1000" max="2100">
+        </p>
+        <p>
+          <label for="edit-copies">Number of Copies</label><br>
+          <input type="number" id="edit-copies" name="copies" value="{{COPIES}}" min="1" required>
+        </p>
+        <p>Currently on loan: {{BORROWED}}</p>
+        <button type="submit" id="save-button">Save Changes</button>
+        <a href="books.html">Cancel</a>
+      </form>
+    </section>
+  </main>
+
+  <hr>
+  <footer id="site-footer">
+    <p>&copy; 2026 LibraTrack Admin</p>
+  </footer>
+
+</body>
+</html>

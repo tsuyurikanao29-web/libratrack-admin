@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibraTrack Admin - Borrow and Return</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header id="site-header">
+    <h1>LibraTrack Admin</h1>
+    <nav id="main-nav">
+      <a href="dashboard.html">Dashboard</a> |
+      <a href="books.html">Books</a> |
+      <a href="borrow.html">Borrow &amp; Return</a> |
+      <a href="students.html">Students</a> |
+      <a href="reports.html">Reports</a> |
+      <a href="changepassword.html">Change Password</a> |
+      <a href="/logout">Log Out</a>
+    </nav>
+  </header>
+  <hr>
+
+  <main>
+
+    <!-- The Java server replaces each {{PLACEHOLDER}} before sending this page. -->
+    <p id="borrow-message" class="status-message">{{MESSAGE}}</p>
+
+    <section id="borrow-section">
+      <h2>Borrow a Book</h2>
+
+      <!--
+        BACKEND: POST /borrow
+        Sends: studentId, isbn, dueDate (optional, format yyyy-mm-dd)
+        If dueDate is blank, the due date is 14 days from today.
+        If no copy is free, the student joins the waitlist and dueDate is not used.
+      -->
+      <form id="borrow-form" action="/borrow" method="post">
+        <p>
+          <label for="borrow-student-id">Student ID</label><br>
+          <input type="text" id="borrow-student-id" name="studentId" required>
+        </p>
+        <p>
+          <label for="borrow-isbn">ISBN</label><br>
+          <input type="text" id="borrow-isbn" name="isbn" required>
+        </p>
+        <p>
+          <label for="borrow-due">Due Date (optional)</label><br>
+          <input type="date" id="borrow-due" name="dueDate">
+        </p>
+        <button type="submit" id="borrow-button">Borrow</button>
+      </form>
+    </section>
+    <hr>
+
+    <section id="return-section">
+      <h2>Return a Book</h2>
+
+      <!-- BACKEND: POST /return. Sends: studentId, isbn. The next student in the queue gets the copy. -->
+      <form id="return-form" action="/return" method="post">
+        <p>
+          <label for="return-student-id">Student ID</label><br>
+          <input type="text" id="return-student-id" name="studentId" required>
+        </p>
+        <p>
+          <label for="return-isbn">ISBN</label><br>
+          <input type="text" id="return-isbn" name="isbn" required>
+        </p>
+        <button type="submit" id="return-button">Return</button>
+      </form>
+    </section>
+    <hr>
+
+    <section id="loans-section">
+      <h2>Books on Loan</h2>
+      <table id="loans-table" border="1" cellpadding="6">
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>ISBN</th>
+            <th>Title</th>
+            <th>Borrowed On</th>
+            <th>Due Date</th>
+            <th>Days Overdue</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="loans-body">
+          {{LOAN_ROWS}}
+        </tbody>
+      </table>
+    </section>
+    <hr>
+
+    <!--
+      BACKEND: POST /undo
+      Reverses the most recent add, borrow, return, or waitlist join, from any page.
+    -->
+    <section id="undo-section">
+      <h2>Undo</h2>
+      <form id="undo-form" action="/undo" method="post">
+        <button type="submit" id="undo-button">Undo Last Action</button>
+      </form>
+    </section>
+
+  </main>
+
+  <hr>
+  <footer id="site-footer">
+    <p>&copy; 2026 LibraTrack Admin</p>
+  </footer>
+
+</body>
+</html>
