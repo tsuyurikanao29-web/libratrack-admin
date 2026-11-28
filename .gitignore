@@ -1,0 +1,6 @@
+*.csv
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.class
